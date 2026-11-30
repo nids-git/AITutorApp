@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "309659315019",
+    "project_id": "ai-language-tutor-505007",
+    "storage_bucket": "ai-language-tutor-505007.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:309659315019:android:48deda84b56aaa9c6fd6ce",
+        "android_client_info": {
+          "package_name": "com.example.aitutorapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "309659315019-klutn7jq446085qcgvvpu7d8f8njoik1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnza8nMBLvHJw3QL_dR1X6djykSjV6NvI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "309659315019-klutn7jq446085qcgvvpu7d8f8njoik1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

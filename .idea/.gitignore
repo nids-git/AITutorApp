@@ -1,0 +1,7 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+
+# Ignore Claude AI instruction files
+
+UI_IMPLEMENTATION_PLAN_REVIEW.md
