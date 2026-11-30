@@ -1,0 +1,1031 @@
+# Generated from packages/contracts. Do not edit. Run: pnpm openapi
+openapi: 3.0.3
+info:
+  title: AI English Tutor API
+  version: 0.1.0
+  description: "Operations with x-implemented: false are published shapes that are
+    not served yet and may change."
+servers:
+  - url: /v1
+security:
+  - bearerAuth: []
+paths:
+  /auth/session:
+    post:
+      summary: Exchange a Firebase ID token for app tokens
+      x-implemented: true
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthSessionRequest"
+      responses:
+        "200":
+          description: AuthSessionResponse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthSessionResponse"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /auth/refresh:
+    post:
+      summary: Rotate tokens. Each refresh token works once; reuse signs that login out
+      x-implemented: true
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshRequest"
+      responses:
+        "200":
+          description: TokenPair
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenPair"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me:
+    get:
+      summary: Profile, level and preferences
+      x-implemented: true
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    patch:
+      summary: Update profile and preferences
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileRequest"
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      summary: Delete the account and its data
+      x-implemented: true
+      responses:
+        "204":
+          description: No content
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /me/consent:
+    post:
+      summary: Record consent to be recorded. Needed before starting a conversation
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConsentRequest"
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /usage/today:
+    get:
+      summary: Practice time left today
+      x-implemented: true
+      responses:
+        "200":
+          description: UsageToday
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsageToday"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /scenarios:
+    get:
+      summary: Scenario library for the user's level
+      x-implemented: false
+      responses:
+        "200":
+          description: ScenarioList
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ScenarioList"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /scenarios/recommended:
+    get:
+      summary: Recommendation for the home screen
+      x-implemented: false
+      responses:
+        "200":
+          description: Scenario
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scenario"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /sessions:
+    post:
+      summary: Start a conversation. 429 DAILY_LIMIT_REACHED when the cap is used up
+      x-implemented: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StartSessionRequest"
+      responses:
+        "200":
+          description: StartSessionResponse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StartSessionResponse"
+        "403":
+          description: ApiError
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: ApiError
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: ApiError
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: ApiError
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    get:
+      summary: Conversation history, newest first
+      x-implemented: false
+      parameters:
+        - name: cursor
+          description: nextCursor from the previous page
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: SessionPage
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionPage"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /sessions/{id}/end:
+    post:
+      summary: End a conversation
+      x-implemented: true
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: No content
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /sessions/{id}:
+    get:
+      summary: Conversation detail with transcript
+      x-implemented: false
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: SessionDetail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionDetail"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      summary: Delete one conversation
+      x-implemented: false
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: No content
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /sessions/{id}/report:
+    get:
+      summary: Session report; 202 while it is generating
+      x-implemented: false
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+        "202":
+          description: ReportPending
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportPending"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /sessions/{id}/audio:
+    get:
+      summary: Short-lived audio URL
+      x-implemented: false
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: AudioUrl
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AudioUrl"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /placement:
+    post:
+      summary: Start the placement conversation
+      x-implemented: true
+      responses:
+        "200":
+          description: StartSessionResponse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StartSessionResponse"
+        "403":
+          description: ApiError
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: ApiError
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: ApiError
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /progress:
+    get:
+      summary: Streak, totals and trend
+      x-implemented: false
+      responses:
+        "200":
+          description: Progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Progress"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /phrases:
+    get:
+      summary: Saved phrases
+      x-implemented: false
+      responses:
+        "200":
+          description: PhraseList
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhraseList"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ApiError:
+      type: object
+      properties:
+        code:
+          type: string
+          enum:
+            - VALIDATION_FAILED
+            - UNAUTHORIZED
+            - AGE_ATTESTATION_REQUIRED
+            - CONSENT_REQUIRED
+            - NOT_FOUND
+            - RATE_LIMITED
+            - DAILY_LIMIT_REACHED
+            - SESSION_ALREADY_ACTIVE
+            - INTERNAL_ERROR
+        message:
+          type: string
+        resetsAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+      required:
+        - code
+        - message
+    AuthSessionRequest:
+      type: object
+      properties:
+        idToken:
+          type: string
+          minLength: 1
+          maxLength: 8192
+        ageAttested:
+          type: boolean
+      required:
+        - idToken
+      additionalProperties: false
+    AuthSessionResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        accessTokenExpiresIn:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        refreshToken:
+          type: string
+        isNewUser:
+          type: boolean
+        user:
+          $ref: "#/components/schemas/Profile"
+      required:
+        - accessToken
+        - accessTokenExpiresIn
+        - refreshToken
+        - isNewUser
+        - user
+    RefreshRequest:
+      type: object
+      properties:
+        refreshToken:
+          type: string
+          minLength: 1
+          maxLength: 512
+      required:
+        - refreshToken
+      additionalProperties: false
+    TokenPair:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        accessTokenExpiresIn:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        refreshToken:
+          type: string
+      required:
+        - accessToken
+        - accessTokenExpiresIn
+        - refreshToken
+    Profile:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        email:
+          nullable: true
+          type: string
+        isGuest:
+          type: boolean
+        displayName:
+          nullable: true
+          type: string
+        roleTitle:
+          nullable: true
+          type: string
+        goal:
+          nullable: true
+          type: string
+          enum:
+            - interviews
+            - meetings
+            - general_confidence
+        cefrLevel:
+          nullable: true
+          type: string
+          enum:
+            - A2
+            - B1
+            - B2
+            - C1
+        preferredVoice:
+          nullable: true
+          type: string
+        accentOverride:
+          nullable: true
+          type: string
+          enum:
+            - en-IN
+            - en-US
+            - en-GB
+        timezone:
+          type: string
+        consentVersion:
+          nullable: true
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+      required:
+        - id
+        - email
+        - isGuest
+        - displayName
+        - roleTitle
+        - goal
+        - cefrLevel
+        - preferredVoice
+        - accentOverride
+        - timezone
+        - consentVersion
+        - createdAt
+    ConsentRequest:
+      type: object
+      properties:
+        version:
+          type: string
+          minLength: 1
+          maxLength: 32
+      required:
+        - version
+      additionalProperties: false
+    UpdateProfileRequest:
+      type: object
+      properties:
+        displayName:
+          nullable: true
+          type: string
+          minLength: 1
+          maxLength: 80
+        roleTitle:
+          nullable: true
+          type: string
+          minLength: 1
+          maxLength: 80
+        goal:
+          nullable: true
+          type: string
+          enum:
+            - interviews
+            - meetings
+            - general_confidence
+        preferredVoice:
+          nullable: true
+          type: string
+          minLength: 1
+          maxLength: 80
+        accentOverride:
+          nullable: true
+          type: string
+          enum:
+            - en-IN
+            - en-US
+            - en-GB
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 64
+      additionalProperties: false
+    UsageToday:
+      type: object
+      properties:
+        capSeconds:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        secondsUsed:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        secondsRemaining:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        resetsAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+      required:
+        - capSeconds
+        - secondsUsed
+        - secondsRemaining
+        - resetsAt
+    Scenario:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        slug:
+          type: string
+        title:
+          type: string
+        tutorRole:
+          type: string
+        userRole:
+          type: string
+        setupText:
+          type: string
+        goal:
+          type: string
+        minLevel:
+          type: string
+          enum:
+            - A2
+            - B1
+            - B2
+            - C1
+        maxLevel:
+          type: string
+          enum:
+            - A2
+            - B1
+            - B2
+            - C1
+      required:
+        - id
+        - slug
+        - title
+        - tutorRole
+        - userRole
+        - setupText
+        - goal
+        - minLevel
+        - maxLevel
+    ScenarioList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Scenario"
+      required:
+        - items
+    StartSessionRequest:
+      type: object
+      properties:
+        scenarioId:
+          nullable: true
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+      additionalProperties: false
+    StartSessionResponse:
+      type: object
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        roomName:
+          type: string
+        token:
+          type: string
+        wsUrl:
+          type: string
+        secondsRemaining:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+      required:
+        - sessionId
+        - roomName
+        - token
+        - wsUrl
+        - secondsRemaining
+    SessionSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        kind:
+          type: string
+          enum:
+            - scenario
+            - free_chat
+            - placement
+        status:
+          type: string
+          enum:
+            - pending
+            - active
+            - completed
+            - failed
+        scenarioTitle:
+          nullable: true
+          type: string
+        startedAt:
+          nullable: true
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+        durationMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        userSpeechMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+      required:
+        - id
+        - kind
+        - status
+        - scenarioTitle
+        - startedAt
+        - durationMs
+        - userSpeechMs
+    SessionPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/SessionSummary"
+        nextCursor:
+          nullable: true
+          type: string
+      required:
+        - items
+        - nextCursor
+    Turn:
+      type: object
+      properties:
+        seq:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        speaker:
+          type: string
+          enum:
+            - user
+            - tutor
+        text:
+          type: string
+        startedMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        endedMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        interrupted:
+          type: boolean
+      required:
+        - seq
+        - speaker
+        - text
+        - startedMs
+        - endedMs
+        - interrupted
+    SessionDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        kind:
+          type: string
+          enum:
+            - scenario
+            - free_chat
+            - placement
+        status:
+          type: string
+          enum:
+            - pending
+            - active
+            - completed
+            - failed
+        scenarioTitle:
+          nullable: true
+          type: string
+        startedAt:
+          nullable: true
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+        durationMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        userSpeechMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        turns:
+          type: array
+          items:
+            $ref: "#/components/schemas/Turn"
+      required:
+        - id
+        - kind
+        - status
+        - scenarioTitle
+        - startedAt
+        - durationMs
+        - userSpeechMs
+        - turns
+    Correction:
+      type: object
+      properties:
+        original:
+          type: string
+        corrected:
+          type: string
+        explanation:
+          type: string
+      required:
+        - original
+        - corrected
+        - explanation
+    Report:
+      type: object
+      properties:
+        sessionId:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        speakingMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        outcomeText:
+          type: string
+        corrections:
+          maxItems: 5
+          type: array
+          items:
+            $ref: "#/components/schemas/Correction"
+        phrases:
+          type: array
+          items:
+            type: string
+        tomorrowText:
+          type: string
+        nextScenarioId:
+          nullable: true
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+      required:
+        - sessionId
+        - speakingMs
+        - outcomeText
+        - corrections
+        - phrases
+        - tomorrowText
+        - nextScenarioId
+    ReportPending:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - generating
+      required:
+        - status
+    AudioUrl:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+        expiresAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+      required:
+        - url
+        - expiresAt
+    Progress:
+      type: object
+      properties:
+        currentStreak:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        longestStreak:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        totalSpeakingMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        weekSpeakingMs:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        wordsPerTurnTrend:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+                format: date
+                pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+              averageWords:
+                type: number
+                minimum: 0
+            required:
+              - date
+              - averageWords
+      required:
+        - currentStreak
+        - longestStreak
+        - totalSpeakingMs
+        - weekSpeakingMs
+        - wordsPerTurnTrend
+    Phrase:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        phrase:
+          type: string
+        sourceSessionId:
+          nullable: true
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        savedAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+      required:
+        - id
+        - phrase
+        - sourceSessionId
+        - savedAt
+    PhraseList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Phrase"
+      required:
+        - items
