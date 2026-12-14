@@ -1,6 +1,8 @@
 package com.example.aitutorapp.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -9,22 +11,38 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.aitutorapp.feature.auth.presentation.WelcomeRoute
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.example.aitutorapp.presentation.welcome.WelcomeRoute
 import com.example.aitutorapp.ui.components.NavTab
-import com.example.aitutorapp.presentation.conversation.ConversationScreen
+import com.example.aitutorapp.presentation.conversation.ConversationRoute
 import com.example.aitutorapp.presentation.history.HistoryScreen
 import com.example.aitutorapp.presentation.home.HomeScreen
 import com.example.aitutorapp.presentation.onboarding.LevelResultScreen
 import com.example.aitutorapp.presentation.onboarding.PlacementScreen
 import com.example.aitutorapp.presentation.permission.MicPermissionRoute
 import com.example.aitutorapp.presentation.profile.ProfileScreen
-import com.example.aitutorapp.presentation.report.SessionReportScreen
+import com.example.aitutorapp.presentation.report.SessionReportRoute
 import com.example.aitutorapp.presentation.usage.DailyLimitScreen
 
 @Composable
-fun AppNavHost(modifier: Modifier = Modifier) {
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+    sessionViewModel: AppSessionViewModel = hiltViewModel()
+) {
+    val isAuthenticated by sessionViewModel.isAuthenticated.collectAsState()
+    if (isAuthenticated == null) return
+
     val navController = rememberNavController()
     var currentScenarioTitle by remember { mutableStateOf("Weekly standup update") }
+
+    LaunchedEffect(isAuthenticated) {
+        if (isAuthenticated == false) {
+            navController.navigate("welcome") {
+                popUpTo(navController.graph.id) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
+    }
 
     fun selectTab(tab: NavTab) {
         navController.navigate(
@@ -40,7 +58,7 @@ fun AppNavHost(modifier: Modifier = Modifier) {
 
     NavHost(
         navController = navController,
-        startDestination = "welcome",
+        startDestination = if (isAuthenticated == true) "home" else "welcome",
         modifier = modifier
     ) {
         composable("welcome") {
@@ -65,16 +83,36 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             )
         }
         composable("conversation") {
-            ConversationScreen(
+            ConversationRoute(
                 scenarioTitle = currentScenarioTitle,
-                onEndConversation = { navController.navigate("session_report") }
+                onEndConversation = { sessionId ->
+                    navController.navigate("session_report/$sessionId") {
+                        popUpTo("conversation") { inclusive = true }
+                    }
+                },
+                onExitWithoutSession = {
+                    navController.navigate("home") {
+                        popUpTo("conversation") { inclusive = true }
+                    }
+                }
             )
         }
+        composable("session_report/{sessionId}") {
+            SessionReportRoute(
+                onDone = {
+                    navController.navigate("home") {
+                        popUpTo("home") { inclusive = false }
+                        launchSingleTop = true
+                    }
+                },
+                onStartShortCall = { navController.navigate("conversation") }
+            )
+        }
+        // The current history screen is still using sample entries without backend session IDs.
         composable("session_report") {
-            SessionReportScreen(
+            SessionReportRoute(
                 onDone = { navController.navigate("home") },
-                onStartShortCall = { navController.navigate("conversation") },
-                onShowTranscript = { navController.navigate("daily_limit") }
+                onStartShortCall = { navController.navigate("conversation") }
             )
         }
         composable("history") {
